@@ -7,6 +7,9 @@ import worker from '../src';
 const TEST_ENV = {
 	RECAPTCHA_SECRET: 'test-secret',
 	RESEND_API_KEY: 'test-resend-key',
+	// Placeholders on the reserved .test TLD; the real values are Worker secrets.
+	EMAIL_FROM: 'Test Sender <sender@example.test>',
+	EMAIL_TO: 'recipient@example.test',
 } as any;
 
 const ALLOWED_ORIGIN = 'https://accentient.com';
@@ -44,9 +47,9 @@ function post(body: unknown, origin = ALLOWED_ORIGIN) {
 	});
 }
 
-async function run(request: Request) {
+async function run(request: Request, env = TEST_ENV) {
 	const ctx = createExecutionContext();
-	const response = await worker.fetch(request, TEST_ENV, ctx);
+	const response = await worker.fetch(request, env, ctx);
 	await waitOnExecutionContext(ctx);
 	return response;
 }
@@ -129,6 +132,25 @@ describe('CAPTCHA verification', () => {
 	});
 });
 
+describe('Email configuration secrets', () => {
+	const cases: [string, Record<string, unknown>, string][] = [
+		['EMAIL_FROM is missing', { EMAIL_FROM: undefined }, 'EMAIL_FROM'],
+		['EMAIL_TO is missing', { EMAIL_TO: undefined }, 'EMAIL_TO'],
+		['EMAIL_FROM is blank', { EMAIL_FROM: '  ' }, 'EMAIL_FROM'],
+		['both are missing', { EMAIL_FROM: undefined, EMAIL_TO: undefined }, 'EMAIL_FROM, EMAIL_TO'],
+	];
+
+	it.each(cases)('returns 500, logs, and sends nothing when %s', async (_label, overrides, names) => {
+		const mock = stubFetch({});
+		const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const res = await run(post(validPayload), { ...TEST_ENV, ...overrides });
+		expect(res.status).toBe(500);
+		expect(res.headers.get('Access-Control-Allow-Origin')).toBe(ALLOWED_ORIGIN);
+		expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining(`Missing required Worker secret(s): ${names}.`));
+		expect(mock).not.toHaveBeenCalled();
+	});
+});
+
 describe('Email validation', () => {
 	const invalidEmails: [string, string | undefined][] = [
 		['missing', undefined],
@@ -183,13 +205,13 @@ describe('Happy path and email delivery', () => {
 		expect((resendCall![1] as RequestInit).headers).toMatchObject({ Authorization: 'Bearer test-resend-key' });
 	});
 
-	it('sends from website@accentient.com to info@accentient.com, replying to the visitor', async () => {
+	it('sends from EMAIL_FROM to EMAIL_TO, replying to the visitor', async () => {
 		const mock = stubFetch({});
 		await run(post({ ...validPayload, email: '  ada@example.com  ' }));
 		const resendCall = mock.mock.calls.find(([url]) => String(url).includes('resend.com'));
 		const payload = JSON.parse((resendCall![1] as RequestInit).body as string);
-		expect(payload.from).toBe('Accentient Website <website@accentient.com>');
-		expect(payload.to).toBe('info@accentient.com');
+		expect(payload.from).toBe(TEST_ENV.EMAIL_FROM);
+		expect(payload.to).toBe(TEST_ENV.EMAIL_TO);
 		expect(payload.reply_to).toBe('ada@example.com');
 		expect(payload.subject).toBe('[Accentient] Query from: Ada Lovelace');
 		expect(payload.text).toContain('ada@example.com');

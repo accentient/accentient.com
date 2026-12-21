@@ -53,6 +53,17 @@ export default {
       return new Response("Method Not Allowed", { status: 405, headers });
     }
 
+    // Sender and recipient are Worker secrets set in the Cloudflare dashboard.
+    // Fail fast on a misconfigured deploy, before any CAPTCHA or Resend call.
+    const missing = (["EMAIL_FROM", "EMAIL_TO"] as const).filter((k) => !env[k]?.trim());
+    if (missing.length > 0) {
+      console.error(
+        `Missing required Worker secret(s): ${missing.join(", ")}. ` +
+          "Set them on the accentient-contact Worker in the Cloudflare dashboard.",
+      );
+      return new Response("Internal Server Error", { status: 500, headers });
+    }
+
     try {
       const formData = (await request.json()) as {
         recaptchaToken?: string;
@@ -132,8 +143,8 @@ export default {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Accentient Website <website@accentient.com>",
-          to: "info@accentient.com",
+          from: env.EMAIL_FROM,
+          to: env.EMAIL_TO,
           reply_to: email,
           subject: `[Accentient] Query from: ${name}`,
           text: `Name
@@ -177,4 +188,8 @@ ${message}
 interface Env {
   RECAPTCHA_SECRET: string;
   RESEND_API_KEY: string;
+  // Resend "from" value, e.g. a display name plus address on a verified domain.
+  EMAIL_FROM: string;
+  // Resend "to" value: where contact form submissions are delivered.
+  EMAIL_TO: string;
 }

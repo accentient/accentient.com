@@ -8,6 +8,17 @@ Accentient.com's website — A Hugo-based site showcasing expert training and co
 - **Cloudflare Worker**: Navigate to `cloudflare-worker/` and run `npm run dev` to test the contact form handler
 - **Deployment**: See CLAUDE.md for full build and deployment instructions
 
+## Required Worker Secrets
+
+The contact form Worker (`accentient-contact`) needs these secrets, set in the Cloudflare dashboard (never in `wrangler.toml` or the repo):
+
+- `RECAPTCHA_SECRET`
+- `RESEND_API_KEY`
+- `EMAIL_FROM`
+- `EMAIL_TO`
+
+For local `npm run dev`, put them in `cloudflare-worker/.dev.vars` (gitignored).
+
 ## Project Structure
 
 - `content/` — Markdown pages and blog posts

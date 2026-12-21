@@ -77,14 +77,18 @@ The Cloudflare Worker (`cloudflare-worker/src/index.ts`) is a POST-only endpoint
 1. Accepts JSON with form data and a reCAPTCHA token
 2. Verifies the token against Google's reCAPTCHA v3 API — checks `success`, `score >= 0.5`, `action == "submit"`, and that the reported `hostname` is one of ours. The verify request is built with `URLSearchParams` and passes the caller IP (`CF-Connecting-IP`) as `remoteip`.
 3. Rejects a malformed visitor email with a 400 (`isValidEmail`) before calling reCAPTCHA or Resend
-4. Sends the verified form data via the Resend API: From `Accentient Website <website@accentient.com>`, To `info@accentient.com`, `reply_to` the visitor's email, subject `[Accentient] Query from: <name>`. `accentient.com` is the verified Resend sending domain (the old `buildmeasurelearn.com` domain was removed from Resend).
+4. Sends the verified form data via the Resend API: From `env.EMAIL_FROM`, To `env.EMAIL_TO`, `reply_to` the visitor's email, subject `[Accentient] Query from: <name>`. No addresses are hardcoded in the Worker. `accentient.com` is the verified Resend sending domain, so `EMAIL_FROM` must use it (the old `buildmeasurelearn.com` domain was removed from Resend). If `EMAIL_FROM` or `EMAIL_TO` is missing or blank, the Worker logs `Missing required Worker secret(s): ...` and returns a 500 before any CAPTCHA or Resend call.
 5. Returns CORS headers
 
 **Logs:** Workers observability is enabled in `wrangler.toml`, so `console.error` output (e.g. Resend failures) is kept and viewable in the Cloudflare dashboard under the Worker's Logs tab.
 
-**Environment variables** (required in Cloudflare):
+**Environment variables** (required Worker secrets on `accentient-contact`, set in the Cloudflare dashboard; never in `wrangler.toml` or the repo):
 - `RECAPTCHA_SECRET` — Google reCAPTCHA secret key
 - `RESEND_API_KEY` — Resend email API key
+- `EMAIL_FROM` - sender for the Resend `from` field
+- `EMAIL_TO` - recipient for contact form submissions
+
+Tests supply placeholder values for all four through `TEST_ENV` in `test/index.spec.ts` (`.test` addresses), never the real ones.
 
 **CORS**: Locked to an allow-list — `https://accentient.com` and `https://www.accentient.com` (`ALLOWED_ORIGINS` in `index.ts`). The reCAPTCHA site key's Domains list (admin console) must include `accentient.com`, since the Worker now rejects mismatched hostnames.
 
@@ -247,7 +251,7 @@ A `predeploy` script runs the tests before `npm run deploy`, so a failing test b
 Repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 
 - **Cloudflare Pages constraint:** no single file may exceed **25 MiB**. Host large media externally (R2 / Stream / YouTube). The deploy job guards against this so you get a clear error with the filename instead of a cryptic wrangler failure.
-- **Cloudflare Worker** (contact form) deploys automatically via the `deploy-worker` job in `ci.yml`, not manually. `npm run deploy` in `cloudflare-worker/` still works for an out-of-band deploy, but the next push to `main` redeploys from the repo anyway. Secrets (`RECAPTCHA_SECRET`, `RESEND_API_KEY`) live on the Worker in Cloudflare, not in CI; if the Worker is ever renamed, rename it in the dashboard first (secrets carry over) and then change `name` in `wrangler.toml`, or the deploy creates a new Worker with no secrets.
+- **Cloudflare Worker** (contact form) deploys automatically via the `deploy-worker` job in `ci.yml`, not manually. `npm run deploy` in `cloudflare-worker/` still works for an out-of-band deploy, but the next push to `main` redeploys from the repo anyway. Secrets (`RECAPTCHA_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`) live on the Worker in Cloudflare, not in CI; if the Worker is ever renamed, rename it in the dashboard first (secrets carry over) and then change `name` in `wrangler.toml`, or the deploy creates a new Worker with no secrets.
 
 ## Key Dependencies
 
