@@ -1,3 +1,8 @@
-name = "cloudflare-worker"
+name = "accentient-contact"
 main = "src/index.ts"
 compatibility_date = "2025-07-07"
+
+# Persist Worker logs (console output, errors, invocations) so failed sends
+# can be investigated after the fact in the Cloudflare dashboard.
+[observability]
+enabled = true

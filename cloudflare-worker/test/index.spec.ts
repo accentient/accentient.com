@@ -129,6 +129,29 @@ describe('CAPTCHA verification', () => {
 	});
 });
 
+describe('Email validation', () => {
+	const invalidEmails: [string, string | undefined][] = [
+		['missing', undefined],
+		['empty', ''],
+		['whitespace only', '   '],
+		['no @', 'ada.example.com'],
+		['no domain dot', 'ada@example'],
+		['two @', 'ada@@example.com'],
+		['contains a space', 'ada lovelace@example.com'],
+		['over 254 characters', `${'a'.repeat(250)}@example.com`],
+	];
+
+	it.each(invalidEmails)('returns 400 and sends nothing when the email is %s', async (_label, email) => {
+		const mock = stubFetch({});
+		const res = await run(post({ ...validPayload, email }));
+		expect(res.status).toBe(400);
+		expect(await res.text()).toBe('Please enter a valid email address.');
+		expect(res.headers.get('Access-Control-Allow-Origin')).toBe(ALLOWED_ORIGIN);
+		expect(mock.mock.calls.find(([url]) => String(url).includes('resend.com'))).toBeUndefined();
+		expect(mock.mock.calls.find(([url]) => String(url).includes('siteverify'))).toBeUndefined();
+	});
+});
+
 describe('Honeypot', () => {
 	it('silently drops the submission when the honeypot field is filled', async () => {
 		const mock = stubFetch({});
@@ -158,6 +181,18 @@ describe('Happy path and email delivery', () => {
 		const resendCall = mock.mock.calls.find(([url]) => String(url).includes('resend.com'));
 		expect(resendCall).toBeDefined();
 		expect((resendCall![1] as RequestInit).headers).toMatchObject({ Authorization: 'Bearer test-resend-key' });
+	});
+
+	it('sends from website@accentient.com to info@accentient.com, replying to the visitor', async () => {
+		const mock = stubFetch({});
+		await run(post({ ...validPayload, email: '  ada@example.com  ' }));
+		const resendCall = mock.mock.calls.find(([url]) => String(url).includes('resend.com'));
+		const payload = JSON.parse((resendCall![1] as RequestInit).body as string);
+		expect(payload.from).toBe('Accentient Website <website@accentient.com>');
+		expect(payload.to).toBe('info@accentient.com');
+		expect(payload.reply_to).toBe('ada@example.com');
+		expect(payload.subject).toBe('[Accentient] Query from: Ada Lovelace');
+		expect(payload.text).toContain('ada@example.com');
 	});
 
 	it('returns 500 when Resend fails', async () => {

@@ -13,6 +13,14 @@ const EXPECTED_ACTION = "submit";
 // Minimum reCAPTCHA v3 score to accept (0.0 = bot, 1.0 = human).
 const MIN_SCORE = 0.5;
 
+// Pragmatic email check: one "@", no whitespace, a dot in the domain, and
+// within the 254-character SMTP limit. Not full RFC 5322, by design.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidEmail(value: string): boolean {
+  return value.length <= 254 && EMAIL_PATTERN.test(value);
+}
+
 function corsHeaders(origin: string | null): Record<string, string> {
   // Reflect the request origin only when it is on the allow-list; otherwise
   // fall back to the canonical origin so disallowed sites get no CORS grant.
@@ -66,6 +74,16 @@ export default {
         });
       }
 
+      // The visitor's address becomes the email's reply_to, so it must be a
+      // well-formed address. Reject early: no CAPTCHA call, no Resend call.
+      const email = (formData.email ?? "").trim();
+      if (!isValidEmail(email)) {
+        return new Response("Please enter a valid email address.", {
+          status: 400,
+          headers,
+        });
+      }
+
       const recaptchaToken = formData.recaptchaToken;
 
       if (!recaptchaToken) {
@@ -103,7 +121,6 @@ export default {
       }
 
       const name = formData.name || "Anonymous";
-      const email = formData.email || "N/A";
       const subject = formData.subject || "No Subject";
       const message = formData.message || "";
 
@@ -115,9 +132,10 @@ export default {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "Accentient Website <info@buildmeasurelearn.com>",
+          from: "Accentient Website <website@accentient.com>",
           to: "info@accentient.com",
-          subject: `Query from: ${name}`,
+          reply_to: email,
+          subject: `[Accentient] Query from: ${name}`,
           text: `Name
 ${name}
 

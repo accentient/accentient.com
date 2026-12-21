@@ -30,7 +30,7 @@ This repo is configured to run with minimal interruptions, because it is git-pro
 - `cloudflare-worker/` — TypeScript Worker handling contact form submissions
   - `src/index.ts` — Worker entry point (form handling, reCAPTCHA, email)
   - `test/index.spec.ts` — Vitest tests using Cloudflare's test utilities
-  - `wrangler.toml` — Wrangler configuration (compatibility date, entrypoint)
+  - `wrangler.toml` - Wrangler configuration (Worker name `accentient-contact`, compatibility date, entrypoint, observability). The folder is still named `cloudflare-worker/`, but the deployed Worker is `accentient-contact`, served at `https://accentient-contact.richard-dd5.workers.dev/` (the URL `static/js/contact-form.js` posts to).
   - `package.json` — npm dependencies (wrangler, vitest, TypeScript)
 
 ## Common Commands
@@ -76,8 +76,11 @@ npm run cf-typegen
 The Cloudflare Worker (`cloudflare-worker/src/index.ts`) is a POST-only endpoint that:
 1. Accepts JSON with form data and a reCAPTCHA token
 2. Verifies the token against Google's reCAPTCHA v3 API — checks `success`, `score >= 0.5`, `action == "submit"`, and that the reported `hostname` is one of ours. The verify request is built with `URLSearchParams` and passes the caller IP (`CF-Connecting-IP`) as `remoteip`.
-3. Sends the verified form data to info@accentient.com via Resend API
-4. Returns CORS headers
+3. Rejects a malformed visitor email with a 400 (`isValidEmail`) before calling reCAPTCHA or Resend
+4. Sends the verified form data via the Resend API: From `Accentient Website <website@accentient.com>`, To `info@accentient.com`, `reply_to` the visitor's email, subject `[Accentient] Query from: <name>`. `accentient.com` is the verified Resend sending domain (the old `buildmeasurelearn.com` domain was removed from Resend).
+5. Returns CORS headers
+
+**Logs:** Workers observability is enabled in `wrangler.toml`, so `console.error` output (e.g. Resend failures) is kept and viewable in the Cloudflare dashboard under the Worker's Logs tab.
 
 **Environment variables** (required in Cloudflare):
 - `RECAPTCHA_SECRET` — Google reCAPTCHA secret key
@@ -236,14 +239,15 @@ A `predeploy` script runs the tests before `npm run deploy`, so a failing test b
 
 ## Deployment (CI/CD)
 
-`.github/workflows/ci.yml` is one workflow with two jobs:
+`.github/workflows/ci.yml` is one workflow with three jobs:
 - **test** — runs the Worker vitest suite; on every push and PR.
 - **deploy** — push to `main` (or manual `workflow_dispatch`) only, gated on `test` passing. Steps: `hugo --minify` → generate the Pagefind index (`npx pagefind --site public`) → fail fast if any file exceeds Cloudflare's 25 MiB per-file limit → deploy `./public` to Cloudflare Pages via `wrangler-action`.
+- **deploy-worker** - same trigger and `test` gate as `deploy`, running in parallel with it. Runs `wrangler deploy` in `cloudflare-worker/`, which publishes the contact form Worker under the name in `wrangler.toml` (`accentient-contact`). Every push to `main` redeploys the Worker.
 
 Repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 
 - **Cloudflare Pages constraint:** no single file may exceed **25 MiB**. Host large media externally (R2 / Stream / YouTube). The deploy job guards against this so you get a clear error with the filename instead of a cryptic wrangler failure.
-- **Cloudflare Worker** (contact form) deploys separately and manually via `npm run deploy` in `cloudflare-worker/`.
+- **Cloudflare Worker** (contact form) deploys automatically via the `deploy-worker` job in `ci.yml`, not manually. `npm run deploy` in `cloudflare-worker/` still works for an out-of-band deploy, but the next push to `main` redeploys from the repo anyway. Secrets (`RECAPTCHA_SECRET`, `RESEND_API_KEY`) live on the Worker in Cloudflare, not in CI; if the Worker is ever renamed, rename it in the dashboard first (secrets carry over) and then change `name` in `wrangler.toml`, or the deploy creates a new Worker with no secrets.
 
 ## Key Dependencies
 

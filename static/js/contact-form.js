@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .execute("6LedF4ggAAAAAJk8ubg6phydjkXaIRMAgvyKgg47", { action: "submit" })
         .then(async function (token) {
           try {
-            const res = await fetch("https://cloudflare-worker.richard-dd5.workers.dev/", {
+            const res = await fetch("https://accentient-contact.richard-dd5.workers.dev/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
