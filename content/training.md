@@ -13,6 +13,7 @@ Our training is crafted by experienced practitioners, for modern software teams.
 |                         | [Claude Code Architect](/cca/)                                                        | 1 day      | Developers, Leads, Platform Eng     |
 |                         | [Claude Code Bootcamp](/ccb/)                                                         | 3 days     | Team, Developers                    |
 |                         | [AI for Software Teams](/aist/)                                                       | 1 day      | Team, Developers, POs, SMs          |
+|                         | [Who Owns the Code?](/wotc/)                                                          | 1 day      | Developers, Leaders, Counsel        |
 |                         | [GitHub Copilot for Developers](/gcd/)                                                | 1/2 day    | Developers                          |
 | **Claude Code**         | [Claude Code Developer](/ccd/)                                                        | 1 day      | Developers                          |
 |                         | [Claude Code Orchestrator](/cco/)                                                     | 1 day      | Developers, Leads                   |

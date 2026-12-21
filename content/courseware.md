@@ -49,6 +49,7 @@ Our courseware is created by experts who know how to keep students engaged and l
   <a href="/s4s/"><img src="/images/courseware/s4s.cover.jpg" alt="S4S"></a>
   <a href="/ssdt/"><img src="/images/courseware/ssdt2022.cover.jpg" alt="SSDT"></a>
   <a href="/utvs/"><img src="/images/courseware/utvs2022.cover.jpg" alt="UTVS"></a>
+  <a href="/wotc/"><img src="/images/courseware/wotc.cover.jpg" alt="Who Owns the Code?"></a>
 </div>
 <br/>
 

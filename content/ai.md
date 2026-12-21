@@ -29,6 +29,11 @@ The first of our planned AI courses, this one focuses on the software developmen
 
 <img src="/images/icons/class.png" alt="Class">&nbsp; [AI for Software Teams](/aist/) (1 day)<br/>
 
+### Who Owns the Code?
+AI tools now write much of the world's software, and under U.S. law, code that no human authored may not be yours to own. This course, created with intellectual property attorney Brad Frazer, explains what copyright protects when AI writes the code, how to build software you can own, and how to protect it. It is for anyone responsible for software that is built, bought, or sold, from developers to founders and in-house counsel. No legal or coding background is required. Learn more at <a href="https://whoownsthecode.com" target="_blank" rel="noopener noreferrer">whoownsthecode.com</a>.
+
+<img src="/images/icons/class.png" alt="Class">&nbsp; [Who Owns the Code?](/wotc/) (1 day)<br/>
+
 ### AI for Scrum Teams
 
 Help your Scrum team embrace AI effectively. These Professional Scrum courses equip Scrum Masters and Product Owners with the knowledge and skills to lead AI adoption:
