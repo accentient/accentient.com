@@ -1,0 +1,27 @@
+{{- /* Topic-by-course coverage table for /claude/. Data: data/claude_courses.yaml */ -}}
+{{- $d := hugo.Data.claude_courses -}}
+<div class="course-compare">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Topic</th>
+        {{- range $d.courses }}
+        <th scope="col"><a href="{{ .url }}" aria-label="Claude Code {{ .name }}"><span class="cc-full">{{ .name }}</span><span class="cc-short">{{ .short }}</span></a></th>
+        {{- end }}
+      </tr>
+    </thead>
+    {{- range $d.groups }}
+    <tbody>
+      <tr class="cc-group"><th scope="rowgroup" colspan="{{ add 1 (len $d.courses) }}">{{ .name }}</th></tr>
+      {{- range .topics }}
+      <tr>
+        <th scope="row">{{ .name }}</th>
+        {{- range .ratings }}
+        <td><span class="cc-tip" tabindex="0" role="img" aria-label="{{ index $d.levels . }}" data-tip="{{ index $d.levels . }}"><span class="cc-dot cc-{{ . }}"></span></span></td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+    {{- end }}
+  </table>
+</div>

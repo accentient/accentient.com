@@ -11,6 +11,8 @@
   --rk-low:#64748b; --rk-mod:#c98a00; --rk-high:#dd6b20; --rk-crit:#d64550;
   --nav-bg:rgba(255,255,255,.85);
   --logo-band-bg:#ffffff; --logo-band-border:#e7ecf3;
+  /* course buttons on /claude/: all keep white text at 4.5:1 or better */
+  --course-ccd:#0072cc; --course-cco:#7c3aed; --course-cca:#c2410c; --course-ccb:#0f766e; --course-ink:#ffffff;
 }
 [data-theme="dark"]{
   --bg:#0a0e1a; --bg-soft:#0f1525; --ink:#e6edf6; --muted:#94a3b8;
@@ -24,6 +26,8 @@
   --rk-low:#94a3b8; --rk-mod:#e0a83a; --rk-high:#f08a4b; --rk-crit:#f76b6b;
   --nav-bg:rgba(10,14,26,.78);
   --logo-band-bg:#f4f6fb; --logo-band-border:#e2e8f1;
+  /* course buttons on /claude/: all keep white text at 4.5:1 or better */
+  --course-ccd:#0072cc; --course-cco:#7c3aed; --course-cca:#c2410c; --course-ccb:#0f766e; --course-ink:#ffffff;
 }
 html, body{ background:var(--bg); color:var(--ink);
   transition:background .25s ease, color .25s ease; }
@@ -880,3 +884,73 @@ body.home .footer{border-top:0;margin-top:0;}
 @media (max-width:600px){
   .bio-photo{float:none;display:block;width:200px;max-width:60%;margin:0 auto 1rem;}
 }
+
+/* ===== COURSE COMPARISON (/claude/) =====
+   Coverage dots fill clockwise by quarter: cc-0 (empty) to cc-4 (full).
+   Selectors include `table` to out-specify Bulma's .content table rules. */
+#course-comparison{scroll-margin-top:90px;}
+.course-compare{margin:1.25rem 0;}
+/* The coverage level shows as a tooltip on hover, keyboard focus, or tap. The
+   padding (offset by the negative margin) gives a finger-sized target. */
+.course-compare .cc-tip{position:relative;display:inline-block;padding:.5rem;margin:-.5rem;line-height:1;
+  border-radius:8px;outline:none;cursor:help;}
+.course-compare .cc-tip:focus-visible{box-shadow:0 0 0 2px var(--accent);}
+.course-compare .cc-tip::after{
+  content:attr(data-tip);
+  position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);
+  padding:.45rem .65rem;border-radius:9px;white-space:nowrap;
+  background:var(--ink);color:var(--bg);font-size:.76rem;font-weight:400;line-height:1.4;
+  box-shadow:var(--shadow);z-index:30;
+  opacity:0;visibility:hidden;transition:opacity .12s ease;pointer-events:none;
+}
+.course-compare .cc-tip::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% - 8px);transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:var(--ink);
+  opacity:0;visibility:hidden;transition:opacity .12s ease;z-index:30;pointer-events:none;
+}
+.course-compare .cc-tip:hover::after,.course-compare .cc-tip:focus::after,
+.course-compare .cc-tip:hover::before,.course-compare .cc-tip:focus::before{opacity:1;visibility:visible;}
+.course-compare .cc-dot{--fill:0%;display:inline-block;flex:none;width:1.05rem;height:1.05rem;border-radius:50%;
+  border:1.5px solid var(--accent);vertical-align:middle;
+  background:conic-gradient(var(--accent) var(--fill),transparent 0);}
+.course-compare .cc-0{border-color:var(--muted);opacity:.55;}
+.course-compare .cc-1{--fill:25%;}
+.course-compare .cc-2{--fill:50%;}
+.course-compare .cc-3{--fill:75%;}
+.course-compare .cc-4{background:var(--accent);} /* solid: a 100% conic gradient leaves a seam */
+.content .course-compare table{font-size:.95rem;}
+.content .course-compare table th,.content .course-compare table td{border:0;border-bottom:1px solid var(--line);
+  padding:.45rem .65rem;vertical-align:middle;}
+.content .course-compare table td,.content .course-compare table thead th:not(:first-child){text-align:center;width:15%;}
+.content .course-compare table tbody th{font-weight:400;text-align:left;}
+.content .course-compare table tbody tr.cc-group th{font-weight:700;padding-top:1.1rem;}
+.course-compare .cc-short{display:none;}
+@media (max-width:600px){
+  .content .course-compare table{font-size:.85rem;}
+  .content .course-compare table th,.content .course-compare table td{padding:.45rem .3rem;}
+  .course-compare .cc-full{display:none;}
+  .course-compare .cc-short{display:inline;}
+  /* Keep the last column's tooltip on screen. */
+  .course-compare td:last-child .cc-tip::after{left:auto;right:0;transform:none;}
+}
+/* ===== END COURSE COMPARISON ===== */
+
+/* ===== COURSE BUTTONS (/claude/) ===== */
+.content a.course-btn{display:inline-flex;align-items:center;gap:.7rem;max-width:100%;padding:.75rem 1.1rem;margin-bottom:.75rem;
+  border-radius:var(--radius);background:var(--course-ccd);color:var(--course-ink);
+  font-size:1.15rem;font-weight:600;line-height:1.3;text-decoration:none;
+  box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease;}
+.content a.course-btn:hover{color:var(--course-ink);text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);}
+.content a.course-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+.content a.course-btn-cco{background:var(--course-cco);}
+.content a.course-btn-cca{background:var(--course-cca);}
+.content a.course-btn-ccb{background:var(--course-ccb);}
+.course-btn svg{flex:none;width:1.5rem;height:1.5rem;}
+.course-btn-len{flex:none;padding:.15rem .6rem;border:1px solid currentColor;border-radius:var(--pill);
+  font-size:.8rem;white-space:nowrap;}
+@media (max-width:600px){
+  .content a.course-btn{display:flex;font-size:1.05rem;}
+  .course-btn-len{margin-left:auto;}
+}
+@media (prefers-reduced-motion:reduce){.content a.course-btn:hover{transform:none;}}
+/* ===== END COURSE BUTTONS ===== */

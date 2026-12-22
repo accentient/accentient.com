@@ -1,0 +1,43 @@
+# Depth of coverage per topic, shown on /claude/ by the course-comparison shortcode.
+# Source: Claude Code Course Comparison.docx. Ratings are in the order of `courses`:
+# 0 not covered, 1 mentioned, 2 introduced, 3 practiced in a lab, 4 primary focus.
+levels: ["Not covered", "Mentioned", "Introduced", "Practiced in a lab", "Primary focus"]
+courses:
+  - { name: "Developer", short: "Dev", url: "/ccd/" }
+  - { name: "Orchestrator", short: "Orch", url: "/cco/" }
+  - { name: "Architect", short: "Arch", url: "/cca/" }
+  - { name: "Bootcamp", short: "Boot", url: "/ccb/" }
+groups:
+  - name: "Foundations"
+    topics:
+      - { name: "Surfaces: terminal, IDE, desktop, web, mobile", ratings: [4, 2, 1, 4] }
+      - { name: "The agentic loop and built-in tools", ratings: [4, 2, 2, 4] }
+      - { name: "Permission modes, rules, and auto mode", ratings: [4, 2, 3, 4] }
+      - { name: "Sandboxing", ratings: [1, 0, 2, 2] }
+      - { name: "CLAUDE.md, rules, and memory", ratings: [4, 1, 1, 4] }
+      - { name: "Sessions, checkpoints, and rewind", ratings: [3, 1, 0, 3] }
+      - { name: "Tokens, context, and compaction", ratings: [4, 2, 1, 4] }
+      - { name: "Model tiers, effort, and cost", ratings: [2, 2, 3, 4] }
+  - name: "Extending Claude Code"
+    topics:
+      - { name: "Skills", ratings: [4, 2, 1, 4] }
+      - { name: "MCP servers and connectors", ratings: [3, 1, 1, 3] }
+      - { name: "Plugins and marketplaces", ratings: [2, 1, 1, 2] }
+      - { name: "Hooks", ratings: [4, 1, 3, 4] }
+  - name: "Multi-agent work"
+    topics:
+      - { name: "Subagents: built-in, custom, forked", ratings: [1, 4, 2, 4] }
+      - { name: "Background sessions and agent view", ratings: [0, 4, 1, 4] }
+      - { name: "Worktrees", ratings: [0, 3, 1, 3] }
+      - { name: "Cross-session messaging and agent teams", ratings: [0, 3, 0, 3] }
+      - { name: "Dynamic workflows", ratings: [0, 4, 3, 4] }
+      - { name: "Verification: adversarial review and judges", ratings: [0, 3, 4, 4] }
+  - name: "Automation"
+    topics:
+      - { name: "Loop drivers: goals, intervals, Stop hooks", ratings: [0, 1, 4, 4] }
+      - { name: "Tests as pass/fail gates", ratings: [0, 1, 4, 4] }
+      - { name: "Non-interactive mode and the Agent SDK", ratings: [0, 0, 4, 4] }
+      - { name: "Claude Code in CI", ratings: [0, 0, 3, 3] }
+      - { name: "Scheduled and event-triggered tasks", ratings: [0, 1, 4, 4] }
+      - { name: "Automated PR review, fixes, and approvals", ratings: [0, 1, 2, 2] }
+      - { name: "Observability, cost controls, and governance", ratings: [1, 2, 4, 4] }

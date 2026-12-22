@@ -22,14 +22,14 @@ The bootcamp runs the three courses back to back: Day 1 Developer, Day 2 Orchest
 **Day 1: Developer**
 - Working in the harness
 - Tokens and context
-- Skills and MCP
+- Skills, MCP, and plugins
 - Hooks
 
 **Day 2: Orchestrator**
 - From solo to orchestration
-- Designing sub-agents
-- Parallel and sequential work
-- Orchestration patterns
+- Designing subagents
+- Parallel sessions and agent teams
+- Dynamic workflows and patterns
 
 **Day 3: Architect**
 - Loop engineering foundations
@@ -38,6 +38,8 @@ The bootcamp runs the three courses back to back: Day 1 Developer, Day 2 Orchest
 - Production pipelines
 
 Each individual day is also available as a standalone course: [Developer](/ccd/), [Orchestrator](/cco/), and [Architect](/cca/).
+
+See where this course fits with [all of our Claude Code courses](/claude/#course-comparison).
 
 ### Downloads
 

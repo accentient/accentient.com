@@ -17,21 +17,23 @@ This course is for developers, leads, and platform engineers who want to automat
 
 ### Course Content
 
-This course builds your fluency with loop engineering, from a single build-verify-correct cycle to production pipelines that run on a schedule. You'll work hands-on against real code and real tests. This is the third of three courses; it builds on Developer and Orchestrator. Each module closes with a hands-on lab.
+This course builds your fluency with loop engineering, from a single build-verify-correct cycle to production pipelines that run on a schedule or in response to events. You'll work hands-on against real code and real tests. This is the third of three courses; it builds on Developer and Orchestrator. Each module closes with a hands-on lab.
 
 **1. Loop Engineering Foundations**
 - From conversation to autonomous loop
 - Anatomy of a loop: build, verify, correct
+- Loop drivers: goals, intervals, hooks, and workflows
 - Defining clear inputs and outputs
 - Success criteria the loop can check
-- Bounding loops: iteration caps and budgets
+- Bounding loops: turn caps and budgets
 - Hands-on lab
 
 **2. Tests as Pass/Fail Gates**
 - Why deterministic gates beat model judgment
 - Designing tests as the loop's oracle
 - Wiring build, lint, and test results in
-- Exit codes, structured results, and parsing
+- Hooks as gates: no stopping until checks pass
+- Exit codes, structured output, and schemas
 - Failing fast and surfacing the cause
 - Hands-on lab
 
@@ -40,16 +42,20 @@ This course builds your fluency with loop engineering, from a single build-verif
 - Self-repair and retry strategies
 - Loop-until-green and loop-until-dry patterns
 - Detecting non-convergence and bailing out
-- Verification you can trust
+- Verification you can trust: independent evaluators
+- Running unattended: auto mode, sandboxing, deny rules
 - Hands-on lab
 
 **4. Production Pipelines**
-- Composing loops into pipelines
-- Scheduling and triggering automated runs
+- Running headless: non-interactive mode and the Agent SDK
+- Claude Code in CI: pull requests and pipelines
+- Scheduling and triggering: schedules, events, API calls
+- Automated review, fixes, and approval policy
 - Observability: logs, metrics, audit trails
 - Guardrails, cost controls, and kill switches
-- Operating pipelines over time
 - Hands-on lab
+
+See where this course fits with [all of our Claude Code courses](/claude/#course-comparison).
 
 ### Downloads
 
