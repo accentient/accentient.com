@@ -970,3 +970,10 @@ body.page-azure-devops,body.page-scrum{--course-btn-w:32rem;}
 }
 @media (prefers-reduced-motion:reduce){.content a.course-btn:hover{transform:none;}}
 /* ===== END COURSE BUTTONS ===== */
+
+/* Update callout at the top of a blog post (raw HTML in the Markdown) */
+.post-update{margin-bottom:1.5rem;padding:.85rem 1rem;background:var(--bg-soft);
+  border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);}
+.post-update-badge{display:inline-block;margin-right:.4rem;padding:.1rem .6rem;
+  background:var(--accent);color:var(--accent-ink);border-radius:var(--pill);
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
