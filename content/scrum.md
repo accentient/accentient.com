@@ -168,11 +168,11 @@ Whether you're new to Scrum or looking to sharpen your development skills within
 ## Non Scrum.org Training
 While Accentient is proud to deliver official Scrum.org-certified training, we also recognize that not every team or organization requires a formal certification path. For those looking to build Scrum knowledge, improve collaboration, or adopt Agile practices more pragmatically, we've developed a suite of non-certified courses. These workshops are custom-designed by our experienced trainers and tailored for a variety of roles and organizational needs — from executives to stakeholders, developers, and product owners. They are ideal for teams that want to accelerate their Agile journey without the structure or cost of certification.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Managing Projects Using Scrum (1 day)](/mps/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Scrum for Executives (1 or ½ day)](/s4e/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Scrum for Product Owners (1 day)](/s4po/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Scrum for Stakeholders (1 day)](/s4s/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Delivering Products Using Azure DevOps and Scrum (3 days)](/dpads/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Dysfunction Mapping Practitioner Workshop (1 day)](/dmp/)
+{{< course-button code="mps" name="Managing Projects Using Scrum" length="1 day" color="blue" >}}
+{{< course-button code="s4e" name="Scrum for Executives" length="1 or ½ day" color="purple" >}}
+{{< course-button code="s4po" name="Scrum for Product Owners" length="1 day" color="orange" >}}
+{{< course-button code="s4s" name="Scrum for Stakeholders" length="1 day" color="pink" >}}
+{{< course-button code="dpads" name="Delivering Products Using Azure DevOps and Scrum" length="3 days" color="teal" >}}
+{{< course-button code="dmp" name="Dysfunction Mapping Practitioner Workshop" length="1 day" color="slate" >}}
 
 These courses can be delivered on-site or remotely and customized to align with your team’s tools, structure, and delivery goals.

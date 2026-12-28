@@ -1,12 +1,13 @@
 # Depth of coverage per topic, shown on /claude/ by the course-comparison shortcode.
 # Source: Claude Code Course Comparison.docx. Ratings are in the order of `courses`:
+# `color` matches the course button on the page (--dot-* tokens in custom.css).
 # 0 not covered, 1 mentioned, 2 introduced, 3 practiced in a lab, 4 primary focus.
 levels: ["Not covered", "Mentioned", "Introduced", "Practiced in a lab", "Primary focus"]
 courses:
-  - { name: "Developer", short: "Dev", url: "/ccd/" }
-  - { name: "Orchestrator", short: "Orch", url: "/cco/" }
-  - { name: "Architect", short: "Arch", url: "/cca/" }
-  - { name: "Bootcamp", short: "Boot", url: "/ccb/" }
+  - { name: "Developer", short: "Dev", url: "/ccd/", color: "blue" }
+  - { name: "Orchestrator", short: "Orch", url: "/cco/", color: "purple" }
+  - { name: "Architect", short: "Arch", url: "/cca/", color: "orange" }
+  - { name: "Bootcamp", short: "Boot", url: "/ccb/", color: "teal" }
 groups:
   - name: "Foundations"
     topics:

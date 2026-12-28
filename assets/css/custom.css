@@ -11,8 +11,11 @@
   --rk-low:#64748b; --rk-mod:#c98a00; --rk-high:#dd6b20; --rk-crit:#d64550;
   --nav-bg:rgba(255,255,255,.85);
   --logo-band-bg:#ffffff; --logo-band-border:#e7ecf3;
-  /* course buttons on /claude/: all keep white text at 4.5:1 or better */
-  --course-ccd:#0072cc; --course-cco:#7c3aed; --course-cca:#c2410c; --course-ccb:#0f766e; --course-ink:#ffffff;
+  /* course buttons: all keep white text at 4.5:1 or better */
+  --btn-blue:#0072cc; --btn-purple:#7c3aed; --btn-orange:#c2410c; --btn-teal:#0f766e;
+  --btn-pink:#be185d; --btn-slate:#475569; --btn-ink:#ffffff;
+  /* comparison dots: the course button colors, lightened in dark mode to stand out */
+  --dot-blue:#0072cc; --dot-purple:#7c3aed; --dot-orange:#c2410c; --dot-teal:#0f766e;
 }
 [data-theme="dark"]{
   --bg:#0a0e1a; --bg-soft:#0f1525; --ink:#e6edf6; --muted:#94a3b8;
@@ -26,8 +29,11 @@
   --rk-low:#94a3b8; --rk-mod:#e0a83a; --rk-high:#f08a4b; --rk-crit:#f76b6b;
   --nav-bg:rgba(10,14,26,.78);
   --logo-band-bg:#f4f6fb; --logo-band-border:#e2e8f1;
-  /* course buttons on /claude/: all keep white text at 4.5:1 or better */
-  --course-ccd:#0072cc; --course-cco:#7c3aed; --course-cca:#c2410c; --course-ccb:#0f766e; --course-ink:#ffffff;
+  /* course buttons: all keep white text at 4.5:1 or better */
+  --btn-blue:#0072cc; --btn-purple:#7c3aed; --btn-orange:#c2410c; --btn-teal:#0f766e;
+  --btn-pink:#be185d; --btn-slate:#475569; --btn-ink:#ffffff;
+  /* comparison dots: the course button colors, lightened in dark mode to stand out */
+  --dot-blue:#4ea6ff; --dot-purple:#a78bfa; --dot-orange:#fb923c; --dot-teal:#2dd4bf;
 }
 html, body{ background:var(--bg); color:var(--ink);
   transition:background .25s ease, color .25s ease; }
@@ -910,14 +916,18 @@ body.home .footer{border-top:0;margin-top:0;}
 }
 .course-compare .cc-tip:hover::after,.course-compare .cc-tip:focus::after,
 .course-compare .cc-tip:hover::before,.course-compare .cc-tip:focus::before{opacity:1;visibility:visible;}
-.course-compare .cc-dot{--fill:0%;display:inline-block;flex:none;width:1.05rem;height:1.05rem;border-radius:50%;
-  border:1.5px solid var(--accent);vertical-align:middle;
-  background:conic-gradient(var(--accent) var(--fill),transparent 0);}
+.course-compare .cc-dot{--fill:0%;--dot:var(--accent);display:inline-block;flex:none;width:1.05rem;height:1.05rem;border-radius:50%;
+  border:1.5px solid var(--dot);vertical-align:middle;
+  background:conic-gradient(var(--dot) var(--fill),transparent 0);}
+.course-compare .cc-blue{--dot:var(--dot-blue);}
+.course-compare .cc-purple{--dot:var(--dot-purple);}
+.course-compare .cc-orange{--dot:var(--dot-orange);}
+.course-compare .cc-teal{--dot:var(--dot-teal);}
 .course-compare .cc-0{border-color:var(--muted);opacity:.55;}
 .course-compare .cc-1{--fill:25%;}
 .course-compare .cc-2{--fill:50%;}
 .course-compare .cc-3{--fill:75%;}
-.course-compare .cc-4{background:var(--accent);} /* solid: a 100% conic gradient leaves a seam */
+.course-compare .cc-4{background:var(--dot);} /* solid: a 100% conic gradient leaves a seam */
 .content .course-compare table{font-size:.95rem;}
 .content .course-compare table th,.content .course-compare table td{border:0;border-bottom:1px solid var(--line);
   padding:.45rem .65rem;vertical-align:middle;}
@@ -935,22 +945,28 @@ body.home .footer{border-top:0;margin-top:0;}
 }
 /* ===== END COURSE COMPARISON ===== */
 
-/* ===== COURSE BUTTONS (/claude/) ===== */
-.content a.course-btn{display:inline-flex;align-items:center;gap:.7rem;max-width:100%;padding:.75rem 1.1rem;margin-bottom:.75rem;
-  border-radius:var(--radius);background:var(--course-ccd);color:var(--course-ink);
-  font-size:1.15rem;font-weight:600;line-height:1.3;text-decoration:none;
-  box-shadow:var(--shadow-sm);transition:transform .15s ease,box-shadow .15s ease;}
-.content a.course-btn:hover{color:var(--course-ink);text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow);}
+/* ===== COURSE BUTTONS (course-button shortcode) =====
+   All buttons on a page share one width, sized to that page's longest name. */
+body{--course-btn-w:19rem;}
+body.page-github{--course-btn-w:26rem;}
+body.page-ai{--course-btn-w:30rem;}
+body.page-azure-devops,body.page-scrum{--course-btn-w:32rem;}
+.content a.course-btn{display:flex;align-items:center;gap:.5rem;width:var(--course-btn-w);max-width:100%;padding:.35rem .75rem;margin-bottom:.4rem;
+  border-radius:var(--radius);background:var(--btn-blue);color:var(--btn-ink);
+  font-size:.9rem;font-weight:500;line-height:1.3;text-decoration:none;
+  box-shadow:none;transition:transform .15s ease,box-shadow .15s ease;}
+.content a.course-btn:hover{color:var(--btn-ink);text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow-sm);}
 .content a.course-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-.content a.course-btn-cco{background:var(--course-cco);}
-.content a.course-btn-cca{background:var(--course-cca);}
-.content a.course-btn-ccb{background:var(--course-ccb);}
-.course-btn svg{flex:none;width:1.5rem;height:1.5rem;}
-.course-btn-len{flex:none;padding:.15rem .6rem;border:1px solid currentColor;border-radius:var(--pill);
-  font-size:.8rem;white-space:nowrap;}
+.content a.course-btn-purple{background:var(--btn-purple);}
+.content a.course-btn-orange{background:var(--btn-orange);}
+.content a.course-btn-teal{background:var(--btn-teal);}
+.content a.course-btn-pink{background:var(--btn-pink);}
+.content a.course-btn-slate{background:var(--btn-slate);}
+.course-btn svg{flex:none;width:1rem;height:1rem;}
+.course-btn-len{flex:none;margin-left:auto;padding:.05rem .45rem;border:1px solid currentColor;border-radius:var(--pill);
+  font-size:.72rem;white-space:nowrap;}
 @media (max-width:600px){
-  .content a.course-btn{display:flex;font-size:1.05rem;}
-  .course-btn-len{margin-left:auto;}
+  .content a.course-btn{font-size:.85rem;}
 }
 @media (prefers-reduced-motion:reduce){.content a.course-btn:hover{transform:none;}}
 /* ===== END COURSE BUTTONS ===== */

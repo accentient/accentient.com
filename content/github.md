@@ -13,21 +13,21 @@ GitHub is the world’s most popular platform for software development, enabling
 ### GitHub Copilot
 GitHub Copilot, developed by GitHub and OpenAI, is an AI-powered coding assistant that suggests entire lines or blocks of code in real time. It helps developers write code more quickly, minimize repetitive tasks, and stay in flow, with support for dozens of programming languages and seamless integration into editors like Visual Studio Code.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [GitHub Copilot for Developers (1/2 day)](/gcd/)<br/>
+{{< course-button code="gcd" name="GitHub Copilot for Developers" length="1/2 day" color="purple" >}}
 
 ### GitHub Actions
 GitHub Actions is a powerful CI/CD and automation platform that lets developers define custom workflows directly within their repositories. From building and testing code to deploying applications, it automates every step of the development lifecycle. With reusable workflows and a rich marketplace of pre-built actions, teams can accelerate delivery and ship with confidence.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Mastering GitHub Actions (1 day)](/mga/)<br/>
+{{< course-button code="mga" name="Mastering GitHub Actions" length="1 day" color="blue" >}}
 
 ### GitHub Projects
 GitHub Projects is a built-in planning and project management tool that helps teams organize work with customizable views such as boards and tables. It supports task automation and links issues and pull requests for seamless tracking. Designed with developers in mind, it brings project planning closer to the code.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Managing Projects in GitHub (1 day)](/mpg/)<br/>
+{{< course-button code="mpg" name="Managing Projects in GitHub" length="1 day" color="teal" >}}
 
 ### Integrating with Azure DevOps
 GitHub and Azure DevOps work seamlessly together. Connect your GitHub repositories to Azure Boards to track work with linked commits and pull requests. Use Azure Pipelines for builds and deployments triggered directly from GitHub, keeping code, tasks, and releases in sync without leaving your tools.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Integrating Azure DevOps and GitHub (1 day)](/iadg/)<br/>
+{{< course-button code="iadg" name="Integrating Azure DevOps and GitHub" length="1 day" color="slate" >}}
 
 All of these courses can be delivered on-site or remotely and customized to align with your team’s tools, structure, and delivery goals.

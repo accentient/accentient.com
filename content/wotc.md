@@ -4,7 +4,7 @@ date: 2026-12-21
 summary: "Who Owns the Code? A one-day course on copyright and ownership when AI writes the code: what U.S. law protects, how to build software you own, and how to protect it."
 ---
 
-<img src="/images/courseware/wotc.cover.jpg" alt="Who Owns the Code? course cover" title="Who Owns the Code?" style="height: 180px; margin-bottom: 0;">
+<img src="/images/courseware/wotc.cover.jpg" alt="Who Owns the Code? course cover" title="Who Owns the Code?" style="height: 180px; margin-bottom: 0; border: 1px solid var(--muted);">
 
 <br/><br/>
 

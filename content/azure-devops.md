@@ -18,36 +18,36 @@ Microsoft Azure DevOps provides a comprehensive suite of tools and services that
 ### Azure Boards
 Azure Boards provides agile tools to plan, track, and manage work from idea to release. With support for backlogs, boards, sprints, and dashboards, it helps teams stay organized and aligned—whether they use Scrum, Kanban, or a custom process.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Managing Projects Using Azure Boards (1 day)](/mpab/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Practicing Kanban Using Azure Boards (1 day)](/pkab/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Delivering Products Using Azure DevOps and Scrum (3 days)](/dpads/)
+{{< course-button code="mpab" name="Managing Projects Using Azure Boards" length="1 day" color="teal" >}}
+{{< course-button code="pkab" name="Practicing Kanban Using Azure Boards" length="1 day" color="teal" >}}
+{{< course-button code="dpads" name="Delivering Products Using Azure DevOps and Scrum" length="3 days" color="teal" >}}
 
 ### Azure Test Plans
 Azure Test Plans helps teams improve software quality with manual, automated, and exploratory testing. It provides tools for test case management, defect tracking, and reporting to support quality at every stage. Fully integrated with Azure DevOps, it links tests to code changes and requirements for a seamless, end-to-end QA process.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Assuring Quality Using Azure Test Plans (1 day)](/aqatp/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Professional Software Testing Using Visual Studio (3 days)](/ptvs/)
+{{< course-button code="aqatp" name="Assuring Quality Using Azure Test Plans" length="1 day" color="purple" >}}
+{{< course-button code="ptvs" name="Professional Software Testing Using Visual Studio" length="3 days" color="purple" >}}
 
 ### Azure Repos
 Azure Repos provides unlimited, cloud-hosted Git repositories that enable seamless collaboration and high-quality code. With features such as pull requests, branch policies, and integrated code reviews, it helps teams manage changes effectively and maintain clean, reliable codebases.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Mastering Azure Repos (1 Day)](/mars/)<br/>
+{{< course-button code="mars" name="Mastering Azure Repos" length="1 day" color="orange" >}}
 
 ### Azure Pipelines
 Azure Pipelines delivers fast, flexible CI/CD for building, testing, and deploying applications across any language, platform, or cloud, including on-premises. It streamlines automation and scales to meet the needs of modern DevOps teams.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [CI/CD Using Azure Pipelines (1 Day)](/cicd/)<br/>
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Continuous Delivery Using Azure DevOps Services (2 Days)](/cdads/)
+{{< course-button code="cicd" name="CI/CD Using Azure Pipelines" length="1 day" color="blue" >}}
+{{< course-button code="cdads" name="Continuous Delivery Using Azure DevOps Services" length="2 days" color="blue" >}}
 
 ### Azure Artifacts
 Azure Artifacts enables teams to create, host, and share packages (NuGet, npm, Maven, Python, and more) within their organization. Fully integrated with Azure DevOps, it supports reliable, versioned dependencies and promotes secure, repeatable builds across projects.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Continuous Delivery Using Azure DevOps Services (2 Days)](/cdads/)
+{{< course-button code="cdads" name="Continuous Delivery Using Azure DevOps Services" length="2 days" color="pink" >}}
 
 ### Integrating with GitHub
 Azure DevOps and GitHub connect seamlessly. Use GitHub for code and pull requests while tracking progress in Azure Boards. Trigger builds and deployments in Azure Pipelines directly from GitHub commits, and gain full visibility from code to release—all within Azure DevOps.
 
-<img src="/images/icons/class.png" alt="Class" title="Training Class">&nbsp; [Integrating Azure DevOps and GitHub (1 day)](/iadg/)<br/>
+{{< course-button code="iadg" name="Integrating Azure DevOps and GitHub" length="1 day" color="slate" >}}
 
 All of these courses can be delivered on-site or remotely and tailored to align with your team’s tools, structure, and delivery goals.
 

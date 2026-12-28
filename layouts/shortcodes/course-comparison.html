@@ -16,8 +16,8 @@
       {{- range .topics }}
       <tr>
         <th scope="row">{{ .name }}</th>
-        {{- range .ratings }}
-        <td><span class="cc-tip" tabindex="0" role="img" aria-label="{{ index $d.levels . }}" data-tip="{{ index $d.levels . }}"><span class="cc-dot cc-{{ . }}"></span></span></td>
+        {{- range $i, $r := .ratings }}
+        <td><span class="cc-tip" tabindex="0" role="img" aria-label="{{ index $d.levels $r }}" data-tip="{{ index $d.levels $r }}"><span class="cc-dot cc-{{ $r }} cc-{{ (index $d.courses $i).color }}"></span></span></td>
         {{- end }}
       </tr>
       {{- end }}
