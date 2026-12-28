@@ -15,9 +15,9 @@ Accentient.com is a Hugo-based static website with a Cloudflare Worker backend. 
 
 This repo is configured to run with minimal interruptions, because it is git-protected and the owner works solo on `main`.
 
-- **`.claude/settings.json`** sets `permissions.defaultMode = "bypassPermissions"` with one guardrail: `deny: ["Bash(git push *)"]`. So file edits, builds, scripts, git commits, and file operations run WITHOUT a Y/N prompt. The only prompt that should ever appear is before `git push`, because pushing `main` deploys to production.
+- **`.claude/settings.json`** sets `permissions.defaultMode = "bypassPermissions"`. File edits, builds, scripts, git commits, git pushes, and file operations run WITHOUT a Y/N prompt. Only force pushes are blocked (`deny` rules for `git push --force*` and `git push -f*`); these match on command text, so they catch accidents, not every variation. The former blanket `deny: ["Bash(git push *)"]` guardrail was removed (2026-12-21) at the owner's request. Because pushing `main` deploys to production, the guardrail for normal pushes is now a rule, not a setting: **push only when the owner explicitly asks in the current request.** Never push on your own initiative, and never as part of an unrelated task.
 - **`defaultMode` is read at session START.** It does NOT apply to an already-running session, and Claude cannot flip a running session's mode. If prompts are appearing, the session predates the setting: the user must press `Shift+Tab` until the indicator reads "bypass permissions", or restart Claude Code.
-- **`.claude/` is NOT tracked in git** (both `settings.json` and `settings.local.json` are local-only). The setup therefore lives per-machine, not in the repo. Do not assume a fresh clone has it.
+- **`.claude/` is NOT tracked in git** (both `settings.json` and `settings.local.json` are local-only, ignored via `/.claude/` in `.gitignore`, because this repo is public). The setup therefore lives per-machine, not in the repo. Do not assume a fresh clone has it.
 - **Command hygiene to avoid prompts when NOT in bypass mode:** run build/verify commands in plain form (e.g. `hugo --minify --quiet --renderToMemory`). Do NOT wrap them as `cd "..." && hugo ... | tail; echo "${PIPESTATUS[0]}"`. Shell expansions like `${...}`/`$(...)` trigger a "Contains expansion" prompt no allowlist can bypass, and a compound starting with `cd ...` never matches a prefix pattern like `Bash(hugo *)`. The Bash tool already runs in the project root and reports exit status, so the `cd`, pipe, and expansion are unnecessary.
 
 ## Directory Structure
@@ -302,4 +302,4 @@ The site was reskinned with a CSS design-token system and a light/dark theme tog
 
 ### Workflow note
 - Per owner preference, work directly on `main` for this repo (no feature branches).
-- Do NOT commit or push. Leave all changes uncommitted in the working tree; the owner reviews, commits, and pushes. Still verify before handing off (worker tests, clean `hugo --minify`, no file >25 MiB), since pushing `main` deploys to production.
+- Do NOT commit or push unless the owner explicitly asks. By default, leave all changes uncommitted in the working tree; the owner reviews, commits, and pushes. When asked to commit, commit only the files for that task. When asked to push, push. Always verify before handing off (worker tests, clean `hugo --minify`, no file >25 MiB), since pushing `main` deploys to production.

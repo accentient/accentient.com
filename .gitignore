@@ -19,6 +19,9 @@ node_modules/
 # Private local notes / personal to-do (never publish)
 /.notes/
 
+# Claude Code settings (per-machine, never publish)
+/.claude/
+
 # OS / Editor files
 .DS_Store
 Thumbs.db
