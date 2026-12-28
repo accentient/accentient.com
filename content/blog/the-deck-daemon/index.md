@@ -47,4 +47,12 @@ It's funny: more than 20 years on, copies of the DOS version still pop up on eBa
 
 <a href="DeckDaemonEbay.jpg" target="_blank" rel="noopener"><img class="alignnone wp-image-2000 size-medium" src="DeckDaemonEbay-300x224.jpg" alt="DeckDaemonEbay" width="300" height="224" /></a>
 
+And here's another one, spotted in December 2026. The box is a bit beat up, but the asking price has gone from $7.99 to $50 ...
+
+<a href="DeckDaemonEbay2026.jpg" target="_blank" rel="noopener"><img class="alignnone size-medium" src="DeckDaemonEbay2026-300x121.jpg" alt="eBay listing from December 2026 for Deck Daemon version 1.2 for DOS, priced at $50" width="300" height="121" /></a>
+
+It even includes the insert for Daemon Decks, our set of 20 pre-built decks ...
+
+<a href="DaemonDecksInsert.jpg" target="_blank" rel="noopener"><img class="alignnone size-medium" src="DaemonDecksInsert-300x183.jpg" alt="Insert card advertising Daemon Decks volume 1.0 from Bard's Quest Software" width="300" height="183" /></a>
+
 If you're interested, you can download the <a href="https://github.com/rhundhausen/deck-daemon/tree/main/releases/dos/deck%20daemon/v1.2" target="_blank" rel="noopener">DOS</a> version and <a href="https://github.com/rhundhausen/deck-daemon/tree/main/releases/windows" target="_blank" rel="noopener">Windows</a> version from my <a href="https://github.com/rhundhausen/deck-daemon" target="_blank" rel="noopener">deck-daemon</a> repository on GitHub and check them out. To get everything, click Code, then Download ZIP. No setup program to run, just unzip in a folder and double-click the EXE. You might want to have DOS 6.22 and Windows 95 virtual machines (respectively) handy to do this. :-)
